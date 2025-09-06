@@ -1,0 +1,10 @@
+name: file-storage
+app_id: da_n73IatAUNdXk
+owner: aadityaparashar0901
+package: '.'
+volumes:
+- name: file-storage_files
+  mount: /app/uploads
+scaling:
+  mode: single_concurrency
+kind: wasmer.io/App.v0

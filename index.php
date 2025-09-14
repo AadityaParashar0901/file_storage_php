@@ -84,6 +84,7 @@ if (isset($_FILES["fileToUpload"])) {
                         <th scope="col">Size (bytes)</th>
                         <th scope="col">Uploaded By</th>
                         <th scope="col">Uploaded On</th>
+                        <th scope="col">Is Global</th>
                         <th scope="col">Actions</th>
                     </tr>
                 </thead>
@@ -95,10 +96,11 @@ if (isset($_FILES["fileToUpload"])) {
                         $filename = $file["filename"];
                         $filePath = $uploadDir . '/' . $filename;
                         $fileSize = filesize($filePath);
-                        $__username = $file["username"];
+                        $fileusername = $file["username"];
                         $uploadtime = $file["upload_time"];
-                        echo "<tr><td>$filename</td><td>$fileSize</td><td>$__username</td><td>$uploadtime</td><td><a href='index.php?download=$filename' class='btn btn-success btn-sm'>Download</a>";
-                        if ($file["username"] == $username) echo "<a href='index.php?delete=$filename' class='btn btn-danger btn-sm' onclick=\"return confirm('Are you sure you want to delete this file?');\">Delete</a>";
+                        $ifGlobalFile = ($file["username"] == $username) ? "No" : "Yes";
+                        echo "<tr><td>$filename</td><td>$fileSize</td><td>$fileusername</td><td>$uploadtime</td><td>$isGlobalFile</td><td><a href='index.php?download=$filename' class='btn btn-success btn-sm'>Download</a>";
+                        if ($fileusername == $username) echo "<a href='index.php?delete=$filename' class='btn btn-danger btn-sm' onclick=\"return confirm('Are you sure you want to delete this file?');\">Delete</a>";
                         echo "</td></tr>";
                     }
                     ?>

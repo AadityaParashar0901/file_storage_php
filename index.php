@@ -91,14 +91,14 @@ if (isset($_FILES["fileToUpload"])) {
                 <tbody>
                     <?php
                     $username = $_SESSION["username"];
-                    $files = $connection->query("SELECT username, filename, upload_time FROM files WHERE username = '$username' OR isGlobal = 1 ORDER BY id DESC");
+                    $files = $connection->query("SELECT * FROM files WHERE username = '$username' OR isGlobal = 1 ORDER BY id DESC");
                     while ($file = $files->fetch_assoc()) {
                         $filename = $file["filename"];
                         $filePath = $uploadDir . '/' . $filename;
                         $fileSize = filesize($filePath);
                         $fileusername = $file["username"];
                         $uploadtime = $file["upload_time"];
-                        $ifGlobalFile = ($file["username"] == $username) ? "No" : "Yes";
+                        $isGlobalFile = ($file["isGlobal"] == 1) ? "Yes" : "No";
                         echo "<tr><td>$filename</td><td>$fileSize</td><td>$fileusername</td><td>$uploadtime</td><td>$isGlobalFile</td><td><a href='index.php?download=$filename' class='btn btn-success btn-sm'>Download</a>";
                         if ($fileusername == $username) echo "<a href='index.php?delete=$filename' class='btn btn-danger btn-sm' onclick=\"return confirm('Are you sure you want to delete this file?');\">Delete</a>";
                         echo "</td></tr>";

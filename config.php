@@ -9,7 +9,7 @@
         die("Connection failed: " . mysqli_connect_error());
     }
     $connection->query("CREATE TABLE IF NOT EXISTS users (id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(256), password VARCHAR(256))");
-    $connection->query("CREATE TABLE IF NOT EXISTS files (id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(256), filename VARCHAR(256) NOT NULL, upload_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
+    $connection->query("CREATE TABLE IF NOT EXISTS files (id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(256), filename VARCHAR(256) NOT NULL, isGlobal BIT(1), upload_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
     if (isset($_REQUEST["login_button"]) && $_REQUEST["login_button"] == "true") {
         $username = $_REQUEST["username"];
         $password = $_REQUEST["password"];
